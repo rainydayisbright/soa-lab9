@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Astronomy Picture of the Day</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌌 NASA Astronomy Picture of the Day</h1>
+            <div class="date-selector">
+                <label for="date-picker">Select Date:</label>
+                <input type="date" id="date-picker" max="">
+                <button id="today-btn">Today</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading cosmic wonders...</p>
+            </div>
+
+            <div class="apod-container" id="apod-container" style="display: none;">
+                <div class="media-section">
+                    <div id="media-container"></div>
+                </div>
+                
+                <div class="info-section">
+                    <h2 id="apod-title" class="apod-title"></h2>
+                    <div class="date-badge" id="date-badge"></div>
+                    
+                    <p id="apod-explanation" class="explanation"></p>
+                    
+                    <div class="metadata">
+                        <div class="meta-item">
+                            <span class="meta-label">Copyright:</span>
+                            <span id="apod-copyright" class="meta-value">NASA</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Media Type:</span>
+                            <span id="apod-media-type" class="meta-value"></span>
+                        </div>
+                    </div>
+                        
+                    <div class="actions">
+                        <button id="hd-btn" class="btn btn-secondary">View HD Version</button>
+                        <button id="share-btn" class="btn btn-primary">Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-message" id="error-message" style="display: none;">
+                <h3>🚀 Houston, we have a problem!</h3>
+                <p id="error-text"></p>
+                <button id="retry-btn" class="btn btn-primary">Try Again</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://api.nasa.gov" target="_blank">NASA API</a></p>
+        </footer>
+    </div>
+
+    <!-- HD Image Modal -->
+    <div id="hd-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="hd-image" src="" alt="HD Version">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
